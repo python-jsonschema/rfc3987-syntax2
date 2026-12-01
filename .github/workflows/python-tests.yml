@@ -38,7 +38,7 @@ jobs:
           - python-version: '3.14'  # latest
             os: ubuntu-latest
           - python-version: '3.9'   # lowest
-            os: ubuntu-latest
+            os: ubuntu-24.04
     steps:
       - name: Checkout
         # see https://github.com/actions/checkout
@@ -73,9 +73,18 @@ jobs:
           - "3.10"
           - "3.9" # lowest supported
         exclude:
-          - os: macos-latest  # macos-latest is incompatible with some PY versions
+          - os: macos-latest
             python-version: "3.10"
-          - os: macos-latest  # macos-latest is incompatible with some PY versions
+          - os: macos-latest
+            python-version: "3.9"
+          - os: ubuntu-latest
+            python-version: "3.9"
+        include:
+          - os: macos-15
+            python-version: "3.10"
+          - os: macos-15
+            python-version: "3.9"
+          - os: ubuntu-24.04
             python-version: "3.9"
     steps:
       - name: Disabled Git auto EOL CRLF transforms
